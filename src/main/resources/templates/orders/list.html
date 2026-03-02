@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(~{::section})}">
+
+<section>
+
+    <h2>Orders</h2>
+
+    <table class="table table-striped">
+        <thead>
+        <tr>
+            <th>#</th>
+            <th>Order Date</th>
+            <th>Required Date</th>
+            <th>Shipped Date</th>
+            <th>Status</th>
+            <th>Comments</th>
+            <th>Customer Name</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="c : ${ordersPage.content}">
+            <td th:text="${c.orderNumber}"></td>
+            <td th:text="${c.orderDate}"></td>
+            <td th:text="${c.requiredDate}"></td>
+            <td th:text="${c.shippedDate}"></td>
+            <td th:text="${c.status}"></td>
+            <td th:text="${c.comments}"></td>
+            <td th:text="${c.customer.customerName}"></td>
+        </tr>
+        </tbody>
+    </table>
+
+    <div class="pager">
+
+        <a class="btn btn-outline-primary"
+           th:if="${ordersPage.hasPrevious()}"
+           th:href="@{/oders(page=${ordersPage.number - 1}, size=${size})}">
+            Prev
+        </a>
+
+        <span>
+        Page <b th:text="${ordersPage.number + 1}"></b>
+        of <b th:text="${ordersPage.totalPages}"></b>
+        (Total: <b th:text="${ordersPage.totalElements}"></b>)
+    </span>
+
+        <a class="btn btn-outline-primary"
+           th:if="${ordersPage.hasNext()}"
+           th:href="@{/orders(page=${ordersPage.number + 1}, size=${size})}">
+            Next
+        </a>
+
+    </div>
+
+</section>
+</html>

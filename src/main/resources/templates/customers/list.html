@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(~{::section})}">
+
+<section>
+
+    <h2>Customers</h2>
+
+    <table class="table table-striped">
+        <thead>
+        <tr>
+            <th>#</th>
+            <th>Name</th>
+            <th>Contact</th>
+            <th>Phone</th>
+            <th>City</th>
+            <th>Country</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="c : ${customersPage.content}">
+            <td th:text="${c.customerNumber}"></td>
+            <td th:text="${c.customerName}"></td>
+            <td th:text="${c.contactFirstName + ' ' + c.contactLastName}"></td>
+            <td th:text="${c.phone}"></td>
+            <td th:text="${c.city}"></td>
+            <td th:text="${c.country}"></td>
+        </tr>
+        </tbody>
+    </table>
+
+    <div class="pager">
+
+        <a class="btn btn-outline-primary"
+           th:if="${customersPage.hasPrevious()}"
+           th:href="@{/customers(page=${customersPage.number - 1}, size=${size})}">
+            Prev
+        </a>
+
+        <span>
+        Page <b th:text="${customersPage.number + 1}"></b>
+        of <b th:text="${customersPage.totalPages}"></b>
+        (Total: <b th:text="${customersPage.totalElements}"></b>)
+    </span>
+
+        <a class="btn btn-outline-primary"
+           th:if="${customersPage.hasNext()}"
+           th:href="@{/customers(page=${customersPage.number + 1}, size=${size})}">
+            Next
+        </a>
+
+    </div>
+
+</section>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(~{::section})}">
+
+<section>
+
+    <h2>Products</h2>
+
+    <table class="table table-striped">
+        <thead>
+        <tr>
+            <th>Product Code</th>
+            <th>Name</th>
+            <th>Line</th>
+            <th>Scale</th>
+            <th>Vendor</th>
+            <th>Desc</th>
+            <th>Stock</th>
+            <th>Buy Price</th>
+            <th>MRSP</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="c : ${productsPage.content}">
+            <td th:text="${c.productCode}"></td>
+            <td th:text="${c.productName}"></td>
+            <td th:text="${c.productLine}"></td>
+            <td th:text="${c.productScale}"></td>
+            <td th:text="${c.productVendor}"></td>
+            <td th:text="${c.productDescription}"></td>
+            <td th:text="${c.quantityInStock}"></td>
+            <td th:text="${c.buyPrice}"></td>
+            <td th:text="${c.MSRP}"></td>
+        </tr>
+        </tbody>
+    </table>
+
+    <div class="pager">
+
+        <a class="btn btn-outline-primary"
+           th:if="${productsPage.hasPrevious()}"
+           th:href="@{/products(page=${productsPage.number - 1}, size=${size})}">
+            Prev
+        </a>
+
+        <span>
+        Page <b th:text="${productsPage.number + 1}"></b>
+        of <b th:text="${productsPage.totalPages}"></b>
+        (Total: <b th:text="${productsPage.totalElements}"></b>)
+    </span>
+
+        <a class="btn btn-outline-primary"
+           th:if="${productsPage.hasNext()}"
+           th:href="@{/products(page=${productsPage.number + 1}, size=${size})}">
+            Next
+        </a>
+
+    </div>
+
+</section>
+</html>

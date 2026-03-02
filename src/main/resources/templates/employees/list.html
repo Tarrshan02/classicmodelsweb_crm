@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(~{::section})}">
+
+<section>
+
+    <h2>Employees</h2>
+
+    <table class="table table-bordered table-hover">
+        <thead>
+        <tr>
+            <th>#</th>
+            <th>Name</th>
+            <th>Extension</th>
+            <th>Email</th>
+            <th>Office Code</th>
+            <th>Job Title</th>
+            <th>Reports To</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="c : ${employeesPage.content}">
+            <td th:text="${c.employeeNumber}"></td>
+            <td th:text="${c.firstName + ' ' + c.lastName}"></td>
+            <td th:text="${c.extension}"></td>
+            <td th:text="${c.email}"></td>
+            <td th:text="${c.officeCode}"></td>
+            <td th:text="${c.jobTitle}"></td>
+
+            <td th:text="${c.manager != null ?
+                     c.manager.firstName + ' ' + c.manager.lastName
+                     : '—'}">
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <div class="pager">
+
+        <a class="btn btn-outline-primary"
+           th:if="${employeesPage.hasPrevious()}"
+           th:href="@{/employees(page=${employeesPage.number - 1}, size=${size})}">
+            Prev
+        </a>
+
+        <span>
+        Page <b th:text="${employeesPage.number + 1}"></b>
+        of <b th:text="${employeesPage.totalPages}"></b>
+        (Total: <b th:text="${employeesPage.totalElements}"></b>)
+    </span>
+
+        <a class="btn btn-outline-primary"
+           th:if="${employeesPage.hasNext()}"
+           th:href="@{/employees(page=${employeesPage.number + 1}, size=${size})}">
+            Next
+        </a>
+
+    </div>
+
+</section>
+</html>

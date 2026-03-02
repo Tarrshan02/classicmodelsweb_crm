@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(~{::section})}">
+
+<section>
+
+    <h2>Customers</h2>
+
+    <table class="table table-striped">
+        <thead>
+        <tr>
+            <th>CheckNumber</th>
+            <th>Customer</th>
+            <th>Payment Date</th>
+            <th>Amount</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="c : ${paymentsPage.content}">
+            <td th:text="${c.checkNumber}"></td>
+            <td th:text="${c.customer.customerName}"></td>
+            <td th:text="${c.paymentDate}"></td>
+            <td th:text="${c.amount}"></td>
+        </tr>
+        </tbody>
+    </table>
+
+    <div class="pager">
+
+        <a class="btn btn-outline-primary"
+           th:if="${paymentsPage.hasPrevious()}"
+           th:href="@{/payments(page=${paymentsPage.number - 1}, size=${size})}">
+            Prev
+        </a>
+
+        <span>
+        Page <b th:text="${paymentsPage.number + 1}"></b>
+        of <b th:text="${paymentsPage.totalPages}"></b>
+        (Total: <b th:text="${paymentsPage.totalElements}"></b>)
+    </span>
+
+        <a class="btn btn-outline-primary"
+           th:if="${paymentsPage.hasNext()}"
+           th:href="@{/payments(page=${paymentsPage.number + 1}, size=${size})}">
+            Next
+        </a>
+
+    </div>
+
+</section>
+</html>
